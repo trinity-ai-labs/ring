@@ -271,7 +271,7 @@ TEST_CASE("a copy assignment that throws leaves the target empty and usable") {
 
         Throwing::arm(2);
         REQUIRE_THROWS_AS(target = source, std::runtime_error);
-        // NOLINTNEXTLINE(bugprone-use-after-move)
+        // NOLINTNEXTLINE(bugprone-use-after-move,clang-analyzer-cplusplus.Move)
         require_failed_assignment_left_target_empty(target, source);
     }
     REQUIRE(Throwing::live == 0);
@@ -288,7 +288,7 @@ TEST_CASE("a move assignment that throws leaves the target empty and usable") {
 
         Throwing::arm(2);
         REQUIRE_THROWS_AS(target = std::move(source), std::runtime_error);
-        // NOLINTNEXTLINE(bugprone-use-after-move)
+        // NOLINTNEXTLINE(bugprone-use-after-move,clang-analyzer-cplusplus.Move)
         require_failed_assignment_left_target_empty(target, source);
     }
     REQUIRE(Throwing::live == 0);

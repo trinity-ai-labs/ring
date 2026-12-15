@@ -109,7 +109,8 @@ struct NoDefault {
 // The values held by `buf`, oldest first, for comparing contents in one assertion.
 template <class Buffer> std::vector<int> values(const Buffer &buf) {
     std::vector<int> out;
-    for (const auto &element : buf) {
+    // Deliberately called on moved-from buffers in the failure-path tests.
+    for (const auto &element : buf) { // NOLINT(clang-analyzer-cplusplus.Move)
         if constexpr (std::is_integral_v<std::remove_cvref_t<decltype(element)>>) {
             out.push_back(element);
         } else {
