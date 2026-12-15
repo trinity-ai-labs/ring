@@ -19,3 +19,4 @@ cmake --build build --target format-check
 
 - [Tests](rules/tests.md)
 - [Build and tooling](tech-guide/toolchain/tooling.md)
+- [Buffer behaviour](tech-guide/buffer/behaviour.md)
