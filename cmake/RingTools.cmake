@@ -8,7 +8,8 @@ set(_ring_llvm_hints
 
 function(_ring_find_tool var name)
     if(RING_LLVM_ROOT)
-        # The override wins over every other location.
+        # The override wins over every other location, including a path cached by an earlier configure.
+        unset(${var} CACHE)
         find_program(${var} ${name} PATHS "${RING_LLVM_ROOT}/bin" NO_DEFAULT_PATH)
         if(NOT ${var})
             message(FATAL_ERROR "${name} not found under RING_LLVM_ROOT=${RING_LLVM_ROOT}/bin; fix or clear RING_LLVM_ROOT")
