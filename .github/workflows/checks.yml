@@ -23,8 +23,8 @@ jobs:
 
       - name: Install compiler and tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y g++-14 ninja-build clang-format-18 clang-tidy-18
+          sudo apt-get update -o Acquire::Retries=5
+          sudo apt-get install -y -o Acquire::Retries=5 g++-14 ninja-build clang-format-18 clang-tidy-18
 
       - name: Configure
         run: cmake -S . -B build -G Ninja -DRING_LLVM_ROOT=/usr/lib/llvm-18
@@ -48,8 +48,10 @@ jobs:
 
       - name: Install compiler and tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y clang-18 ninja-build clang-format-18 clang-tidy-18
+          set -euxo pipefail
+          sudo apt-get update -o Acquire::Retries=5
+          sudo apt-get install -y -o Acquire::Retries=5 clang-18 ninja-build clang-format-18 clang-tidy-18          clang++-18 --version
+          clang-tidy-18 --version
 
       - name: Configure
         run: cmake -S . -B build -G Ninja -DRING_LLVM_ROOT=/usr/lib/llvm-18
@@ -75,8 +77,8 @@ jobs:
 
       - name: Install compiler and tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y clang-18 ninja-build clang-format-18 clang-tidy-18
+          sudo apt-get update -o Acquire::Retries=5
+          sudo apt-get install -y -o Acquire::Retries=5 clang-18 ninja-build clang-format-18 clang-tidy-18
 
       - name: Configure
         run: >
