@@ -13,18 +13,27 @@ target_include_directories(ring INTERFACE
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_compile_features(ring INTERFACE cxx_std_20)
 
-set(RING_CMAKE_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/ring")
-install(TARGETS ring EXPORT ring-targets)
-install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(EXPORT ring-targets NAMESPACE ring:: DESTINATION ${RING_CMAKE_INSTALL_DIR})
-configure_package_config_file(cmake/ring-config.cmake.in
-    "${CMAKE_CURRENT_BINARY_DIR}/ring-config.cmake"
-    INSTALL_DESTINATION ${RING_CMAKE_INSTALL_DIR})
-write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/ring-config-version.cmake"
-    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/ring-config.cmake"
-              "${CMAKE_CURRENT_BINARY_DIR}/ring-config-version.cmake"
-        DESTINATION ${RING_CMAKE_INSTALL_DIR})
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    set(RING_INSTALL_DEFAULT ON)
+else()
+    set(RING_INSTALL_DEFAULT OFF)
+endif()
+option(RING_INSTALL "Generate install rules for ring" ${RING_INSTALL_DEFAULT})
+
+if(RING_INSTALL)
+    set(RING_CMAKE_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/ring")
+    install(TARGETS ring EXPORT ring-targets)
+    install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(EXPORT ring-targets NAMESPACE ring:: DESTINATION ${RING_CMAKE_INSTALL_DIR})
+    configure_package_config_file(cmake/ring-config.cmake.in
+        "${CMAKE_CURRENT_BINARY_DIR}/ring-config.cmake"
+        INSTALL_DESTINATION ${RING_CMAKE_INSTALL_DIR})
+    write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/ring-config-version.cmake"
+        VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/ring-config.cmake"
+                  "${CMAKE_CURRENT_BINARY_DIR}/ring-config-version.cmake"
+            DESTINATION ${RING_CMAKE_INSTALL_DIR})
+endif()
 
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
