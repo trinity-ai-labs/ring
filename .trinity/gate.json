@@ -1,0 +1,9 @@
+{
+  "domains": [],
+  "rules": [],
+  "spine": [],
+  "commands": {
+    "full": "cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build --output-on-failure",
+    "check": "cmake -S . -B build -G Ninja && cmake --build build --target format-check"
+  }
+}
