@@ -1,0 +1,7 @@
+Checks: 'bugprone-*,modernize-*,performance-*,readability-function-size,-modernize-use-trailing-return-type,-clang-analyzer-optin.core.EnumCastOutOfRange'
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'include/ring/.*'
+CheckOptions:
+  readability-function-size.LineThreshold: 60
+  readability-function-size.StatementThreshold: 80
+  readability-function-size.BranchThreshold: 12
