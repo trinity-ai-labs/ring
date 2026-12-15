@@ -13,7 +13,12 @@ target_include_directories(ring INTERFACE
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_compile_features(ring INTERFACE cxx_std_20)
 
-option(RING_INSTALL "Generate install rules for ring" ${PROJECT_IS_TOP_LEVEL})
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    set(RING_INSTALL_DEFAULT ON)
+else()
+    set(RING_INSTALL_DEFAULT OFF)
+endif()
+option(RING_INSTALL "Generate install rules for ring" ${RING_INSTALL_DEFAULT})
 
 if(RING_INSTALL)
     set(RING_CMAKE_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/ring")
