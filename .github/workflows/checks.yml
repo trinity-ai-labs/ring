@@ -1,0 +1,94 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev, "release/**"]
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gcc:
+    name: gcc 14
+    runs-on: ubuntu-latest
+    env:
+      CXX: g++-14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install compiler and tools
+        run: |
+          sudo apt-get update -o Acquire::Retries=5
+          sudo apt-get install -y -o Acquire::Retries=5 g++-14 ninja-build clang-format-18 clang-tidy-18
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DRING_LLVM_ROOT=/usr/lib/llvm-18
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Format check
+        run: cmake --build build --target format-check
+
+  clang:
+    name: clang 18
+    runs-on: ubuntu-latest
+    env:
+      CXX: clang++-18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install compiler and tools
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -o Acquire::Retries=5
+          sudo apt-get install -y -o Acquire::Retries=5 clang-18 ninja-build clang-format-18 clang-tidy-18
+          clang++-18 --version
+          clang-tidy-18 --version
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DRING_LLVM_ROOT=/usr/lib/llvm-18
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Format check
+        run: cmake --build build --target format-check
+
+  sanitizers:
+    name: sanitizers (clang 18, ASan + UBSan)
+    runs-on: ubuntu-latest
+    env:
+      CXX: clang++-18
+      ASAN_OPTIONS: detect_leaks=1:abort_on_error=1
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install compiler and tools
+        run: |
+          sudo apt-get update -o Acquire::Retries=5
+          sudo apt-get install -y -o Acquire::Retries=5 clang-18 ninja-build clang-format-18 clang-tidy-18
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DRING_LLVM_ROOT=/usr/lib/llvm-18
+          "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
