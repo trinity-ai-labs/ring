@@ -183,3 +183,113 @@ TEST_CASE("assigning a buffer to itself changes nothing") {
     buf = alias;
     REQUIRE(values(buf) == Ints{1, 2});
 }
+
+namespace {
+
+using FullBuffer = ring::buffer<Throwing, 3>;
+
+void fill_123(FullBuffer &buf) {
+    REQUIRE(buf.emplace(1));
+    REQUIRE(buf.emplace(2));
+    REQUIRE(buf.emplace(3));
+}
+
+// After a failed assignment: the target is empty and usable, and the source still holds
+// its elements.
+void require_failed_assignment_left_target_empty(FullBuffer &target, const FullBuffer &source) {
+    REQUIRE(target.empty());
+    REQUIRE(values(source) == Ints{1, 2, 3});
+    REQUIRE(Throwing::live == static_cast<int>(source.size()));
+    REQUIRE(target.push(Throwing{9}));
+    REQUIRE(values(target) == Ints{9});
+}
+
+} // namespace
+
+TEST_CASE("push_overwrite that throws while building the replacement leaves the buffer as it was") {
+    Throwing::reset();
+    {
+        FullBuffer buf;
+        fill_123(buf);
+        const Throwing extra{4};
+        const int before = Throwing::live;
+
+        Throwing::arm(1);
+        REQUIRE_THROWS_AS(buf.push_overwrite(extra), std::runtime_error);
+        REQUIRE(values(buf) == Ints{1, 2, 3});
+        REQUIRE(buf.full());
+        REQUIRE(Throwing::live == before);
+    }
+    REQUIRE(Throwing::live == 0);
+}
+
+TEST_CASE("push_overwrite that throws moving the evicted element out leaves the buffer as it was") {
+    Throwing::reset();
+    {
+        FullBuffer buf;
+        fill_123(buf);
+        const Throwing extra{4};
+        const int before = Throwing::live;
+
+        Throwing::arm(2);
+        REQUIRE_THROWS_AS(buf.push_overwrite(extra), std::runtime_error);
+        REQUIRE(values(buf) == Ints{1, 2, 3});
+        REQUIRE(buf.full());
+        REQUIRE(Throwing::live == before);
+    }
+    REQUIRE(Throwing::live == 0);
+}
+
+TEST_CASE("push_overwrite that throws moving the replacement in loses the evicted element") {
+    Throwing::reset();
+    {
+        FullBuffer buf;
+        fill_123(buf);
+        {
+            const Throwing extra{4};
+            Throwing::arm(3);
+            REQUIRE_THROWS_AS(buf.push_overwrite(extra), std::runtime_error);
+        }
+        REQUIRE(buf.size() == 2);
+        REQUIRE(values(buf) == Ints{2, 3});
+        REQUIRE(Throwing::live == static_cast<int>(buf.size()));
+
+        REQUIRE(buf.push(Throwing{5}));
+        REQUIRE(values(buf) == Ints{2, 3, 5});
+    }
+    REQUIRE(Throwing::live == 0);
+}
+
+TEST_CASE("a copy assignment that throws leaves the target empty and usable") {
+    Throwing::reset();
+    {
+        FullBuffer source;
+        fill_123(source);
+        FullBuffer target;
+        REQUIRE(target.emplace(7));
+        REQUIRE(target.emplace(8));
+
+        Throwing::arm(2);
+        REQUIRE_THROWS_AS(target = source, std::runtime_error);
+        // NOLINTNEXTLINE(bugprone-use-after-move,clang-analyzer-cplusplus.Move)
+        require_failed_assignment_left_target_empty(target, source);
+    }
+    REQUIRE(Throwing::live == 0);
+}
+
+TEST_CASE("a move assignment that throws leaves the target empty and usable") {
+    Throwing::reset();
+    {
+        FullBuffer source;
+        fill_123(source);
+        FullBuffer target;
+        REQUIRE(target.emplace(7));
+        REQUIRE(target.emplace(8));
+
+        Throwing::arm(2);
+        REQUIRE_THROWS_AS(target = std::move(source), std::runtime_error);
+        // NOLINTNEXTLINE(bugprone-use-after-move,clang-analyzer-cplusplus.Move)
+        require_failed_assignment_left_target_empty(target, source);
+    }
+    REQUIRE(Throwing::live == 0);
+}
