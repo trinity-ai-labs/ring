@@ -158,3 +158,28 @@ TEST_CASE("elements without a default constructor are held") {
     REQUIRE(buf.front().number == 2);
     REQUIRE(buf.back().number == 3);
 }
+
+TEST_CASE("a copy that throws partway leaves nothing behind") {
+    Throwing::reset();
+    {
+        ring::buffer<Throwing, 3> source;
+        REQUIRE(source.emplace(1));
+        REQUIRE(source.emplace(2));
+
+        Throwing::arm(2);
+        const auto copy_it = [&source] { return ring::buffer<Throwing, 3>{source}.size(); };
+        REQUIRE_THROWS_AS(copy_it(), std::runtime_error);
+        REQUIRE(Throwing::live == 2);
+        REQUIRE(values(source) == Ints{1, 2});
+    }
+    REQUIRE(Throwing::live == 0);
+}
+
+TEST_CASE("assigning a buffer to itself changes nothing") {
+    ring::buffer<int, 3> buf;
+    REQUIRE(buf.push(1));
+    REQUIRE(buf.push(2));
+    auto &alias = buf;
+    buf = alias;
+    REQUIRE(values(buf) == Ints{1, 2});
+}

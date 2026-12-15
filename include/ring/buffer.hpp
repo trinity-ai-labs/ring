@@ -23,8 +23,9 @@ namespace ring {
 /// - `push`, `emplace` and `push_overwrite` onto a buffer that is not full give the strong
 ///   guarantee: if constructing the element throws, the buffer is unchanged.
 /// - `push_overwrite` onto a full buffer gives the basic guarantee: the oldest element has already
-///   been handed out when its replacement is constructed, so if that construction throws, the
-///   buffer holds one element fewer and the evicted element is lost.
+///   been handed out when its replacement is moved into place, so if that move throws, the
+///   buffer holds one element fewer and the evicted element is lost. A throw while building the
+///   replacement from the argument leaves the buffer unchanged.
 /// - A copy or move construction that throws leaves nothing behind. Assignment clears the target
 ///   first, so a throw leaves it empty.
 ///
@@ -184,9 +185,12 @@ template <class T, std::size_t N> class buffer {
             construct_back(std::forward<U>(value));
             return std::nullopt;
         }
+        // Build the replacement first: `value` may refer to an element of this buffer, which the
+        // eviction below would otherwise move from and destroy before it is read.
+        T replacement(std::forward<U>(value));
         std::optional<T> evicted{std::move(front())};
         pop();
-        construct_back(std::forward<U>(value));
+        construct_back(std::move(replacement));
         return evicted;
     }
 

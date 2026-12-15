@@ -4,6 +4,7 @@
 #include <optional>
 #include <ranges>
 #include <ring/buffer.hpp>
+#include <string>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -91,4 +92,15 @@ TEST_CASE("the type's properties hold at compile time") {
 
     constexpr std::size_t capacity = FourInts::capacity();
     STATIC_REQUIRE(capacity == 4);
+}
+
+TEST_CASE("push_overwrite accepts an element of the buffer itself") {
+    const std::string first(40, 'a');
+    ring::buffer<std::string, 2> buf;
+    REQUIRE(buf.push(first));
+    REQUIRE(buf.push(std::string(40, 'b')));
+
+    const auto evicted = buf.push_overwrite(buf.front());
+    REQUIRE(evicted == std::optional<std::string>{first});
+    REQUIRE(buf.back() == first);
 }
