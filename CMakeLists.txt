@@ -3,12 +3,28 @@ cmake_minimum_required(VERSION 3.20)
 project(ring VERSION 0.0.0 LANGUAGES CXX)
 set(RING_VERSION "${PROJECT_VERSION}")
 
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
 add_library(ring INTERFACE)
 add_library(ring::ring ALIAS ring)
 target_include_directories(ring INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:include>)
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_compile_features(ring INTERFACE cxx_std_20)
+
+set(RING_CMAKE_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/ring")
+install(TARGETS ring EXPORT ring-targets)
+install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(EXPORT ring-targets NAMESPACE ring:: DESTINATION ${RING_CMAKE_INSTALL_DIR})
+configure_package_config_file(cmake/ring-config.cmake.in
+    "${CMAKE_CURRENT_BINARY_DIR}/ring-config.cmake"
+    INSTALL_DESTINATION ${RING_CMAKE_INSTALL_DIR})
+write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/ring-config-version.cmake"
+    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/ring-config.cmake"
+              "${CMAKE_CURRENT_BINARY_DIR}/ring-config-version.cmake"
+        DESTINATION ${RING_CMAKE_INSTALL_DIR})
 
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")

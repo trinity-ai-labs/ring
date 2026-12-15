@@ -1,17 +1,47 @@
 # ring
 
-A small header-only C++20 fixed-capacity ring buffer library.
+A small header-only C++20 fixed-capacity ring buffer library. It needs a C++20 compiler and CMake 3.20 or newer, and never allocates from the heap.
+
+## Using ring
+
+Each of these gives you the `ring::ring` target:
 
 ```cmake
+# add_subdirectory
+add_subdirectory(third_party/ring)
 target_link_libraries(app PRIVATE ring::ring)
 ```
 
-```cpp
-#include <ring/buffer.hpp>
-static_assert(ring::buffer<int, 4>::capacity() == 4);
+```cmake
+# FetchContent
+include(FetchContent)
+FetchContent_Declare(ring
+    GIT_REPOSITORY https://github.com/trinity-ai-labs/ring.git
+    GIT_TAG <tag>)
+FetchContent_MakeAvailable(ring)
+target_link_libraries(app PRIVATE ring::ring)
 ```
 
-Build and test: `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build`. See [docs](.trinity/docs/index.md).
+```cmake
+# find_package, after: cmake --install build --prefix <prefix>
+find_package(ring REQUIRED)
+target_link_libraries(app PRIVATE ring::ring)
+```
+
+Configure the consumer with `-DCMAKE_PREFIX_PATH=<prefix>` when the prefix is not a default location.
+
+## Example
+
+From [`example/main.cpp`](example/main.cpp), which runs as the `example` test:
+
+```cpp
+ring::buffer<int, 3> numbers;
+numbers.push(1); // returns false, changing nothing, when full
+const std::optional<int> evicted = numbers.push_overwrite(4); // evicts and returns the oldest when full
+for (const int value : numbers) { // oldest to newest
+    std::printf("%d\n", value);
+}
+```
 
 ## Public API
 
@@ -23,6 +53,19 @@ Build and test: `cmake -S . -B build -G Ninja && cmake --build build && ctest --
   - `begin()`/`end()`/`cbegin()`/`cend()` iterate oldest to newest
   - copy and move construction and assignment; `T` needs a nothrow destructor
 - `ring::ring`: the CMake INTERFACE target that exposes the `include/` directory and requires C++20.
+
+## Guarantees
+
+- `push` and `emplace` give the strong exception guarantee.
+- `push_overwrite` on a full buffer gives only the basic guarantee, and only when constructing `T` can throw: the oldest element is already gone.
+- `pop`, `front` and `back` require a non-empty buffer. This is asserted in debug builds and unchecked in release builds.
+- `push`, `emplace`, `push_overwrite`, `pop`, `clear` and assignment invalidate every iterator.
+- `ring::buffer` is not thread-safe: synchronise access yourself.
+- Storage lives inside the object, so there is no heap allocation.
+
+## Compilers and license
+
+Tested with GCC 14 and Clang 18. ring is released under the MIT license; see [LICENSE](LICENSE).
 
 ## Development
 
