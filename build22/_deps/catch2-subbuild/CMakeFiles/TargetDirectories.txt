@@ -1,0 +1,3 @@
+/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/catch2-populate.dir
+/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/edit_cache.dir
+/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/rebuild_cache.dir

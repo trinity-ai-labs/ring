@@ -1,0 +1,5 @@
+if(EXISTS "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/tests/ring_tests-b12d07c_tests.cmake")
+  include("/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/tests/ring_tests-b12d07c_tests.cmake")
+else()
+  add_test(ring_tests_NOT_BUILT-b12d07c ring_tests_NOT_BUILT-b12d07c)
+endif()

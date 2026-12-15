@@ -1,0 +1,21 @@
+# ninja log v7
+0	16	1797363689162972357	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-mkdir	5756a7b55ab3de14
+0	16	1797363689162972357	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-mkdir	5756a7b55ab3de14
+17	1563	1797363690709552607	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-download	6b9e44a33b82ffb3
+17	1563	1797363690709552607	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-download	6b9e44a33b82ffb3
+1563	1577	1797363690723980016	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-update	35ae46f8cdad0e55
+1563	1577	1797363690723980016	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-update	35ae46f8cdad0e55
+1577	1595	1797363690741906120	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-patch	6be8488ba4e83b34
+1577	1595	1797363690741906120	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-patch	6be8488ba4e83b34
+1595	1611	1797363690757398037	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-configure	65c3ce6ef901719a
+1595	1611	1797363690757398037	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-configure	65c3ce6ef901719a
+1611	1625	1797363690772044198	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-build	ef5bbfa2bbe1822e
+1611	1625	1797363690772044198	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-build	ef5bbfa2bbe1822e
+1626	1639	1797363690786024561	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-install	e981cfcf94d1b824
+1626	1639	1797363690786024561	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-install	e981cfcf94d1b824
+1639	1654	1797363690801205142	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-test	a9d2a990b0a2e889
+1639	1654	1797363690801205142	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-test	a9d2a990b0a2e889
+1655	1676	1797363690822815193	CMakeFiles/catch2-populate-complete	995b21ca25a8148f
+1655	1676	1797363690822815193	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-done	995b21ca25a8148f
+1655	1676	1797363690822815193	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/catch2-populate-complete	995b21ca25a8148f
+1655	1676	1797363690822815193	/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-done	995b21ca25a8148f

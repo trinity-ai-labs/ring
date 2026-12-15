@@ -1,6 +1,8 @@
 #pragma once
 
-#include <set>
+#include <array>
+#include <cstddef>
+#include <cstdlib>
 #include <stdexcept>
 #include <type_traits>
 #include <vector>
@@ -9,9 +11,36 @@ namespace ring_test {
 
 // Tracks every live object by address, so a leak shows as a leftover entry and a destruction of an
 // object that is not live (a double destroy) is counted instead of being lost.
+// Fixed-size, non-allocating registry of live addresses; safe to use from noexcept paths.
+class CountedRegistry {
+  public:
+    void insert(const void *object) noexcept {
+        if (count_ == slots_.size()) {
+            std::abort();
+        }
+        slots_[count_++] = object;
+    }
+    bool erase(const void *object) noexcept {
+        for (std::size_t index = 0; index < count_; ++index) {
+            if (slots_[index] == object) {
+                slots_[index] = slots_[--count_];
+                return true;
+            }
+        }
+        return false;
+    }
+    [[nodiscard]] bool empty() const noexcept { return count_ == 0; }
+    [[nodiscard]] std::size_t size() const noexcept { return count_; }
+    void clear() noexcept { count_ = 0; }
+
+  private:
+    std::array<const void *, 64> slots_{};
+    std::size_t count_ = 0;
+};
+
 class Counted {
   public:
-    static inline std::set<const Counted *> live_objects;
+    static inline CountedRegistry live_objects;
     static inline int double_destroys = 0;
 
     static void reset() {
@@ -50,7 +79,7 @@ class Throwing {
 
     explicit Throwing(int value) : value_(value) { arrive(); }
     Throwing(const Throwing &other) : value_(other.value_) { arrive(); }
-    Throwing(Throwing &&other) : value_(other.value_) { arrive(); }
+    Throwing(Throwing &&other) noexcept(false) : value_(other.value_) { arrive(); }
     Throwing &operator=(const Throwing &) = delete;
     Throwing &operator=(Throwing &&) = delete;
     ~Throwing() { --live; }

@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/catch2-populate"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/catch2-populate.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/CMakeFiles/catch2-populate-complete.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-build.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-configure.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-download.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-install.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-mkdir.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-patch.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-test.rule"
+		},
+		{
+			"file" : "/Volumes/Lore - M5/Work/Trinity/projects/ring-1797353655/dd975cd0-8bde-482c-a55b-e6ea85fbc3e6/ring/build22/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"catch2-populate"
+		],
+		"name" : "catch2-populate"
+	}
+}
