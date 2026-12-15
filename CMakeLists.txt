@@ -23,13 +23,36 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     include(RingTools)
     enable_testing()
 
-    include(FetchContent)
-    FetchContent_Declare(Catch2
-        URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.1.tar.gz
-        URL_HASH SHA256=d16bd1b8b2364918bd472cb216394acb93bde6784890df0d91bccfb3f28d777d
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-    FetchContent_MakeAvailable(Catch2)
-    list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
+    # Catch2 v3: use an installed copy when present, else fetch the pinned,
+    # hash-verified release at configure time.
+    find_package(Catch2 3 QUIET)
+    if(NOT Catch2_FOUND)
+        set(RING_CATCH2_ARCHIVE "${CMAKE_BINARY_DIR}/_deps/Catch2-v3.16.1.tar.gz")
+        set(RING_CATCH2_SRC "${CMAKE_BINARY_DIR}/_deps/catch2-src")
+        if(NOT EXISTS "${RING_CATCH2_SRC}/CMakeLists.txt")
+            file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/_deps")
+            file(DOWNLOAD
+                https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.1.tar.gz
+                "${RING_CATCH2_ARCHIVE}"
+                EXPECTED_HASH SHA256=d16bd1b8b2364918bd472cb216394acb93bde6784890df0d91bccfb3f28d777d
+                STATUS RING_CATCH2_STATUS)
+            list(GET RING_CATCH2_STATUS 0 RING_CATCH2_CODE)
+            if(NOT RING_CATCH2_CODE EQUAL 0)
+                message(FATAL_ERROR "Could not download Catch2 v3.16.1: ${RING_CATCH2_STATUS}")
+            endif()
+            file(REMOVE_RECURSE "${CMAKE_BINARY_DIR}/_deps/extract" "${RING_CATCH2_SRC}")
+            file(ARCHIVE_EXTRACT INPUT "${RING_CATCH2_ARCHIVE}"
+                DESTINATION "${CMAKE_BINARY_DIR}/_deps/extract")
+            file(GLOB RING_CATCH2_EXTRACTED "${CMAKE_BINARY_DIR}/_deps/extract/Catch2-*")
+            list(GET RING_CATCH2_EXTRACTED 0 RING_CATCH2_EXTRACTED)
+            file(RENAME "${RING_CATCH2_EXTRACTED}" "${RING_CATCH2_SRC}")
+        endif()
+        set(CATCH_INSTALL_DOCS OFF)
+        set(CATCH_INSTALL_EXTRAS OFF)
+        set(CATCH_BUILD_TESTING OFF)
+        add_subdirectory("${RING_CATCH2_SRC}" "${CMAKE_BINARY_DIR}/_deps/catch2-build" EXCLUDE_FROM_ALL)
+        list(APPEND CMAKE_MODULE_PATH "${RING_CATCH2_SRC}/extras")
+    endif()
     include(Catch)
 
     add_subdirectory(tests)
