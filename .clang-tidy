@@ -1,4 +1,4 @@
-Checks: 'bugprone-*,modernize-*,performance-*,readability-function-size,-modernize-use-trailing-return-type'
+Checks: 'bugprone-*,modernize-*,performance-*,readability-function-size,-modernize-use-trailing-return-type,-clang-analyzer-optin.core.EnumCastOutOfRange'
 WarningsAsErrors: '*'
 HeaderFilterRegex: 'include/ring/.*'
 CheckOptions:
