@@ -1,0 +1,9 @@
+{
+  "role": "package",
+  "targets": [
+    {
+      "type": "Library",
+      "label": "ring"
+    }
+  ]
+}
