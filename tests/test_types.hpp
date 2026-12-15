@@ -59,8 +59,11 @@ class Throwing {
 
   private:
     static void arrive() {
-        if (countdown > 0 && --countdown == 0) {
-            throw std::runtime_error("Throwing: construction failed");
+        if (countdown > 0) {
+            --countdown;
+            if (countdown == 0) {
+                throw std::runtime_error("Throwing: construction failed");
+            }
         }
         ++live;
     }
