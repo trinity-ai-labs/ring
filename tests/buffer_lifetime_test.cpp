@@ -194,7 +194,8 @@ void fill_123(FullBuffer &buf) {
     REQUIRE(buf.emplace(3));
 }
 
-// After a failed assignment: the target is empty and usable, and the source still holds its elements.
+// After a failed assignment: the target is empty and usable, and the source still holds
+// its elements.
 void require_failed_assignment_left_target_empty(FullBuffer &target, const FullBuffer &source) {
     REQUIRE(target.empty());
     REQUIRE(values(source) == Ints{1, 2, 3});
@@ -222,7 +223,7 @@ TEST_CASE("push_overwrite that throws while building the replacement leaves the 
     REQUIRE(Throwing::live == 0);
 }
 
-TEST_CASE("push_overwrite that throws while moving the evicted element out leaves the buffer as it was") {
+TEST_CASE("push_overwrite that throws moving the evicted element out leaves the buffer as it was") {
     Throwing::reset();
     {
         FullBuffer buf;
@@ -239,7 +240,7 @@ TEST_CASE("push_overwrite that throws while moving the evicted element out leave
     REQUIRE(Throwing::live == 0);
 }
 
-TEST_CASE("push_overwrite that throws moving the replacement into place loses the evicted element") {
+TEST_CASE("push_overwrite that throws moving the replacement in loses the evicted element") {
     Throwing::reset();
     {
         FullBuffer buf;
@@ -270,7 +271,8 @@ TEST_CASE("a copy assignment that throws leaves the target empty and usable") {
 
         Throwing::arm(2);
         REQUIRE_THROWS_AS(target = source, std::runtime_error);
-        require_failed_assignment_left_target_empty(target, source); // NOLINT(bugprone-use-after-move)
+        // NOLINTNEXTLINE(bugprone-use-after-move)
+        require_failed_assignment_left_target_empty(target, source);
     }
     REQUIRE(Throwing::live == 0);
 }
@@ -286,7 +288,8 @@ TEST_CASE("a move assignment that throws leaves the target empty and usable") {
 
         Throwing::arm(2);
         REQUIRE_THROWS_AS(target = std::move(source), std::runtime_error);
-        require_failed_assignment_left_target_empty(target, source); // NOLINT(bugprone-use-after-move)
+        // NOLINTNEXTLINE(bugprone-use-after-move)
+        require_failed_assignment_left_target_empty(target, source);
     }
     REQUIRE(Throwing::live == 0);
 }
