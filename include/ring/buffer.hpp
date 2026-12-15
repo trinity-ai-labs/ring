@@ -72,6 +72,7 @@ template <class T, std::size_t N> class buffer {
         return *this;
     }
 
+    // NOLINTNEXTLINE(bugprone-exception-escape): noexcept only when T's move constructor is.
     buffer &operator=(buffer &&other) noexcept(std::is_nothrow_move_constructible_v<T>)
         requires std::move_constructible<T>
     {
