@@ -22,4 +22,4 @@ Build and test: `cmake -S . -B build -G Ninja && cmake --build build && ctest --
 
 Tests use Catch2 v3 and run through `ctest`. Formatting is checked with the `format-check` target, and clang-tidy runs during the build. Pass `-DRING_LLVM_ROOT=<llvm prefix>` to locate the LLVM tools.
 
-CI builds and tests with GCC, Clang, and Clang with ASan and UBSan on every pull request.
+CI builds and tests on every pull request with GCC 14 and Clang 18, and again with Clang 18 under ASan and UBSan.
