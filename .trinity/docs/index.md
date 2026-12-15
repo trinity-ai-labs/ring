@@ -4,7 +4,7 @@ A header-only C++20 fixed-capacity ring buffer library (`ring::ring`, an INTERFA
 
 ## Rules for every change
 
-- The version's single source is the `version` field of `trinity.json`; never add a second version literal.
+- The version lives in `project(VERSION)` in `CMakeLists.txt`; never add a second version literal.
 - Tests are Catch2 v3 `*_test.cpp` files under `tests/`, listed in the `ring_tests` target.
 - Code passes clang-tidy (during the build) and `format-check`.
 
