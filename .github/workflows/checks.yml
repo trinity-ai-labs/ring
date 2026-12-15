@@ -50,7 +50,8 @@ jobs:
         run: |
           set -euxo pipefail
           sudo apt-get update -o Acquire::Retries=5
-          sudo apt-get install -y -o Acquire::Retries=5 clang-18 ninja-build clang-format-18 clang-tidy-18          clang++-18 --version
+          sudo apt-get install -y -o Acquire::Retries=5 clang-18 ninja-build clang-format-18 clang-tidy-18
+          clang++-18 --version
           clang-tidy-18 --version
 
       - name: Configure
